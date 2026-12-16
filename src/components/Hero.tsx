@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAnalytics } from "@/hooks/use-analytics";
 
 const Hero = () => {
+  const { event } = useAnalytics();
+
   const heroRef = useRef<HTMLElement>(null);
   const pointerPosition = useRef({ x: 50, y: 50 });
   const animationFrame = useRef<number>();
@@ -85,6 +88,7 @@ const Hero = () => {
                 download
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => event('download', 'resume', 'resume_pdf')}
               >
                 <Button variant="outline" size="lg" className="resume-button">
                   <Download className="mr-2 h-5 w-5" />
