@@ -12,6 +12,8 @@ const Resume = () => {
       period: "June 2026 - Current",
       achievements: [
         "Leading the Smart Services engineering team of 3 direct-report engineers, translating business priorities into delivery roadmaps and driving measurable business outcomes.",
+        "Running the Engineering AI Champions group to increase AI adoption across the engineering organisation, sourcing and sharing internal demos, centralising resources, and guiding teams on technical implementation and project delivery.",
+        "Regularly demoing team-developed innovation lab projects to customers at executive leadership level, account managers, and customer success managers, with a focus on service innovation and AI audit capabilities.",
         "Driving architecture review and modernisation of legacy systems into scalable, cloud-native services to improve resilience, accelerate delivery, and reduce operational risk.",
         "Supporting hiring, mentoring, and career development while strengthening engineering standards, delivery accountability, and stakeholder collaboration."
       ]
