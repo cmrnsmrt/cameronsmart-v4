@@ -19,8 +19,13 @@ RUN npm run build
 
 # Production image
 FROM node:20-alpine AS prod
-WORKDIR /app
 
+RUN addgroup -S nonroot \
+    && adduser -S nonroot -G nonroot
+
+USER nonroot
+
+WORKDIR /app
 
 # Copy built assets and necessary files from build stage
 COPY --from=build /app/dist ./dist
