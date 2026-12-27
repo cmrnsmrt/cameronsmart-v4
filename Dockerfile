@@ -5,11 +5,11 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 
-# Copy package.json
-COPY package.json ./
+# Copy package manifests
+COPY package.json package-lock.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm ci --ignore-scripts
 
 # Copy the rest of the application code
 COPY . .
@@ -24,14 +24,14 @@ WORKDIR /app
 
 # Copy built assets and necessary files from build stage
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/package.json ./
+COPY package.json package-lock.json ./
 COPY --from=build /app/vite.config.* ./
 
 # Install all dependencies
-RUN npm install
+RUN npm ci --ignore-scripts
 
 # Expose port (Vite preview default is 4173)
 EXPOSE 4173
 
 # Start the app using Vite preview
-CMD ["npx", "vite", "preview", "--port", "4173", "--host", "0.0.0.0"]
+CMD ["npx", "--ignore-scripts", "vite", "preview", "--port", "4173", "--host", "0.0.0.0"]
