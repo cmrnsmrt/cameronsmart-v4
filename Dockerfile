@@ -9,7 +9,7 @@ WORKDIR /app
 COPY package.json ./
 
 # Install dependencies
-RUN npm install
+RUN npm install --ignore-scripts
 
 # Copy the rest of the application code
 COPY . .
@@ -28,10 +28,10 @@ COPY --from=build /app/package.json ./
 COPY --from=build /app/vite.config.* ./
 
 # Install all dependencies
-RUN npm install
+RUN npm install --ignore-scripts
 
 # Expose port (Vite preview default is 4173)
 EXPOSE 4173
 
 # Start the app using Vite preview
-CMD ["npx", "vite", "preview", "--port", "4173", "--host", "0.0.0.0"]
+CMD ["npx", "--ignore-scripts", "vite", "preview", "--port", "4173", "--host", "0.0.0.0"]
